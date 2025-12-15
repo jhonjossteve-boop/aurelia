@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA | Luxury Antique & Decor</title>
+    <meta name="description" content="Timeless elegance for the modern home. Discover our curated collection of rare antiques and bespoke decor.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN for simplicity/compatibility) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Config for Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#131315',
+                        foreground: '#EEECE6',
+                        primary: '#B8860B', // Antique Gold
+                        'primary-foreground': '#131315',
+                        card: '#1c1c1f',
+                        'muted-foreground': '#9ca3af'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        /* Base Overrides */
+        body {
+            background-color: #131315;
+            color: #EEECE6;
+            font-family: 'Montserrat', sans-serif;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-6">
+        <div class="container mx-auto px-6 flex items-center justify-between">
+            <a href="index.html" class="font-serif text-2xl md:text-3xl font-bold tracking-wider text-foreground hover:text-primary transition-colors">
+                AURELIA
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-sm uppercase tracking-widest text-primary font-medium transition-colors">Home</a>
+                <a href="collection.html" class="text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors">Collection</a>
+                <a href="about.html" class="text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors">About</a>
+                <a href="contact.html" class="text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-foreground p-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-black/95 z-50 transform translate-x-full transition-transform duration-300 md:hidden flex flex-col items-center justify-center space-y-8">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-foreground p-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            <a href="index.html" class="text-2xl font-serif text-primary">Home</a>
+            <a href="collection.html" class="text-2xl font-serif text-muted-foreground hover:text-primary">Collection</a>
+            <a href="about.html" class="text-2xl font-serif text-muted-foreground hover:text-primary">About</a>
+            <a href="contact.html" class="text-2xl font-serif text-muted-foreground hover:text-primary">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="images/dark_luxury_interior_hero_background.png" alt="Luxury Interior" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#131315] via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto animate__animated animate__fadeInUp">
+            <span class="block text-primary text-sm md:text-base uppercase tracking-[0.2em] mb-4">Est. 2024</span>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-tight">
+                Timeless Elegance <br/> for Modern Living
+            </h1>
+            <p class="text-gray-200 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light">
+                Curated antiques and bespoke decor that bring history and character to your space.
+            </p>
+            <a href="collection.html" class="inline-block bg-primary text-primary-foreground px-8 py-4 text-sm uppercase tracking-widest hover:bg-opacity-90 transition-colors duration-300">
+                View Collection
+            </a>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="py-24 md:py-32 bg-background">
+        <div class="container mx-auto px-6 text-center max-w-3xl scroll-reveal">
+            <h2 class="font-serif text-3xl md:text-4xl text-foreground mb-8">The Art of Curation</h2>
+            <p class="text-muted-foreground text-lg leading-relaxed">
+                At Aurelia, we believe that every object tells a story. Our collection is meticulously sourced from across the globe, bringing together rare antiques and artisanal decor that transcend trends. We honor craftsmanship, history, and the beauty of the imperfect.
+            </p>
+        </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section class="py-24 bg-card">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-primary text-xs uppercase tracking-widest block mb-2">Selected Works</span>
+                    <h2 class="font-serif text-3xl md:text-4xl text-foreground">Featured Arrivals</h2>
+                </div>
+                <a href="collection.html" class="hidden md:flex items-center text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors">
+                    View All &rarr;
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+                <!-- Product 1 -->
+                <a href="collection.html" class="group block scroll-reveal">
+                    <div class="relative aspect-[3/4] overflow-hidden mb-4 bg-[#1c1c1f]">
+                        <img src="images/antique_brass_lamp_product_shot.png" alt="Baroque Gilded Lamp" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    </div>
+                    <div class="space-y-1 text-center">
+                        <p class="text-xs uppercase tracking-widest text-muted-foreground">Lighting</p>
+                        <h3 class="font-serif text-lg text-foreground group-hover:text-primary transition-colors">Baroque Gilded Lamp</h3>
+                        <p class="text-sm font-medium text-primary">$1,250</p>
+                    </div>
+                </a>
+
+                <!-- Product 2 -->
+                <a href="collection.html" class="group block scroll-reveal" style="transition-delay: 100ms;">
+                    <div class="relative aspect-[3/4] overflow-hidden mb-4 bg-[#1c1c1f]">
+                        <img src="images/vintage_velvet_armchair_product_shot.png" alt="Emerald Velvet Armchair" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    </div>
+                    <div class="space-y-1 text-center">
+                        <p class="text-xs uppercase tracking-widest text-muted-foreground">Furniture</p>
+                        <h3 class="font-serif text-lg text-foreground group-hover:text-primary transition-colors">Emerald Velvet Armchair</h3>
+                        <p class="text-sm font-medium text-primary">$3,400</p>
+                    </div>
+                </a>
+
+                <!-- Product 3 -->
+                <a href="collection.html" class="group block scroll-reveal" style="transition-delay: 200ms;">
+                    <div class="relative aspect-[3/4] overflow-hidden mb-4 bg-[#1c1c1f]">
+                        <img src="images/ancient_ceramic_vase_product_shot.png" alt="Ming Dynasty Style Vase" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    </div>
+                    <div class="space-y-1 text-center">
+                        <p class="text-xs uppercase tracking-widest text-muted-foreground">Decor</p>
+                        <h3 class="font-serif text-lg text-foreground group-hover:text-primary transition-colors">Ming Dynasty Style Vase</h3>
+                        <p class="text-sm font-medium text-primary">$890</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="mt-12 text-center md:hidden">
+                <a href="collection.html" class="inline-block border border-gray-700 px-6 py-3 text-sm uppercase tracking-widest hover:bg-white hover:text-black transition-colors">
+                    View All
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlight Section -->
+    <section class="relative py-32 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="images/artisan_craftsman_hands_working.png" alt="Craftsmanship" class="w-full h-full object-cover opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#131315] via-[#131315]/90 to-transparent"></div>
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-xl scroll-reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-foreground mb-6">Authenticity in <br/>Every Detail</h2>
+                <p class="text-muted-foreground text-lg mb-8">
+                    Discover the stories behind our pieces. From 18th-century French joinery to Ming dynasty ceramics, we guarantee the authenticity and provenance of every item in our collection.
+                </p>
+                <a href="about.html" class="inline-block border border-primary text-primary px-8 py-3 text-sm uppercase tracking-widest hover:bg-primary hover:text-[#131315] transition-colors duration-300">
+                    Read Our Story
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-card py-16 border-t border-gray-800 mt-auto">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="md:col-span-1">
+                <a href="index.html" class="font-serif text-2xl font-bold tracking-wider text-foreground">
+                    AURELIA
+                </a>
+                <p class="mt-4 text-muted-foreground text-sm leading-relaxed">
+                    Curating timeless antiques and bespoke decor for the modern connoisseur. 
+                </p>
+            </div>
+            
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-foreground">Explore</h4>
+                <ul class="space-y-3 text-sm text-muted-foreground">
+                    <li><a href="collection.html" class="hover:text-primary transition-colors">Collection</a></li>
+                    <li><a href="about.html" class="hover:text-primary transition-colors">Our Story</a></li>
+                    <li><a href="contact.html" class="hover:text-primary transition-colors">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-foreground">Legal</h4>
+                <ul class="space-y-3 text-sm text-muted-foreground">
+                    <li><a href="#" class="hover:text-primary transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-primary transition-colors">Terms of Service</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-foreground">Newsletter</h4>
+                <form class="flex gap-2">
+                    <input type="email" placeholder="Your email" class="bg-background border border-gray-700 px-3 py-2 text-sm text-foreground w-full focus:outline-none focus:border-primary transition-colors">
+                    <button class="bg-primary text-primary-foreground px-4 py-2 text-sm uppercase tracking-wider hover:bg-opacity-90 transition-colors">
+                        Join
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-16 pt-8 border-t border-gray-800 text-center text-xs text-muted-foreground">
+            © 2025 Aurelia Decor. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>

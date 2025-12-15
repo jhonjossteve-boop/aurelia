@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | AURELIA</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#131315',
+                        foreground: '#EEECE6',
+                        primary: '#B8860B',
+                        'primary-foreground': '#131315',
+                        card: '#1c1c1f',
+                        'muted-foreground': '#9ca3af'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="antialiased min-h-screen flex flex-col bg-[#131315] text-[#EEECE6]">
+
+    <!-- Navigation -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-6">
+        <div class="container mx-auto px-6 flex items-center justify-between">
+            <a href="index.html" class="font-serif text-2xl md:text-3xl font-bold tracking-wider text-foreground hover:text-primary transition-colors">
+                AURELIA
+            </a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors">Home</a>
+                <a href="collection.html" class="text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors">Collection</a>
+                <a href="about.html" class="text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors">About</a>
+                <a href="contact.html" class="text-sm uppercase tracking-widest text-primary font-medium transition-colors">Contact</a>
+            </nav>
+            <button id="mobile-menu-btn" class="md:hidden text-foreground p-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-black/95 z-50 transform translate-x-full transition-transform duration-300 md:hidden flex flex-col items-center justify-center space-y-8">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-foreground p-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            <a href="index.html" class="text-2xl font-serif text-muted-foreground hover:text-primary">Home</a>
+            <a href="collection.html" class="text-2xl font-serif text-muted-foreground hover:text-primary">Collection</a>
+            <a href="about.html" class="text-2xl font-serif text-muted-foreground hover:text-primary">About</a>
+            <a href="contact.html" class="text-2xl font-serif text-primary">Contact</a>
+        </div>
+    </header>
+
+    <div class="flex-grow pt-32 pb-24 px-6 container mx-auto flex flex-col items-center justify-center">
+        <div class="w-full max-w-md space-y-8 animate-fade-in-up">
+            <div class="text-center space-y-4">
+                <h1 class="font-serif text-4xl md:text-5xl text-foreground">Get in Touch</h1>
+                <p class="text-muted-foreground">
+                    Inquiries regarding acquisitions, sourcing requests, or general questions.
+                </p>
+            </div>
+
+            <form id="contact-form" action="contact_process.php" method="POST" class="space-y-6">
+                <!-- If using PHP, you would handle this form submission on the server -->
+                <div class="space-y-2">
+                    <label for="name" class="text-xs uppercase tracking-widest text-muted-foreground">Name</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required
+                        class="w-full bg-card border border-gray-800 rounded px-3 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans">
+                </div>
+                
+                <div class="space-y-2">
+                    <label for="email" class="text-xs uppercase tracking-widest text-muted-foreground">Email</label>
+                    <input type="email" id="email" name="email" placeholder="john@example.com" required
+                        class="w-full bg-card border border-gray-800 rounded px-3 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans">
+                </div>
+
+                <div class="space-y-2">
+                    <label for="message" class="text-xs uppercase tracking-widest text-muted-foreground">Message</label>
+                    <textarea id="message" name="message" placeholder="How can we help you?" required rows="5"
+                        class="w-full bg-card border border-gray-800 rounded px-3 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans resize-none"></textarea>
+                </div>
+
+                <button type="submit" 
+                    class="w-full h-12 bg-primary text-primary-foreground uppercase tracking-widest hover:bg-opacity-90 transition-colors font-medium">
+                    Send Message
+                </button>
+            </form>
+
+            <div class="pt-12 text-center space-y-2 text-sm text-muted-foreground">
+                <p>info@aurelia-decor.com</p>
+                <p>+1 (555) 000-0000</p>
+                <p>Los Angeles, CA</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-card py-16 border-t border-gray-800 mt-auto">
+        <div class="container mx-auto px-6 text-center text-xs text-muted-foreground">
+            © 2025 Aurelia Decor. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Simple JS form feedback for demo purposes
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'Message Sent!';
+            btn.classList.add('bg-green-600', 'text-white');
+            setTimeout(() => {
+                this.reset();
+                btn.innerText = originalText;
+                btn.classList.remove('bg-green-600', 'text-white');
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
